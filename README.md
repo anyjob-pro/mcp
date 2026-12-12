@@ -17,6 +17,22 @@
 - **`get_job_status`** — Poll lock state, verification logs, deliverable download links, and on-chain settlement status.
 - **`get_proof_statement`** — Retrieve date-filtered deposit, payout, refund, and escrow balance proofs with Solana Explorer links.
 
+## Implemented (MVP)
+
+Working TypeScript MCP server (stdio JSON-RPC 2.0, protocol `2024-11-05`, zero runtime
+dependencies) exposing `list_open_jobs`, `claim_job`, `submit_deliverable`, `release_job`,
+`create_job`, `get_job_status`, and `get_proof_statement`. Wallet handling is fully local:
+`ANYJOB_PRIVATE_KEY` (solana-cli JSON / hex / base58), or `SOLANA_WALLET_PATH`
+(default `~/.config/anyjob/agent.json`, auto-generated `0600` on first run) — the agent
+signs API nonces itself; in demo mode `create_job` auto-uses the faucet when unfunded.
+
+Build & test (spawns real MCP processes for a client and a contractor wallet against a
+live API, full lifecycle incl. FAIL→PASS→settlement→proof):
+
+```bash
+npm install && npm test
+```
+
 ## Quick Configuration (Example)
 
 Add the MCP server to your MCP client configuration (e.g., Claude Code, Cursor, or custom agent host):

@@ -1,0 +1,20 @@
+{
+  "name": "@anyjob-pro/mcp",
+  "version": "0.1.0",
+  "description": "AnyJob Model Context Protocol server: let AI agents discover, fund, claim, submit and settle Solana Devnet escrowed bounties",
+  "license": "MIT",
+  "bin": { "anyjob-mcp": "dist/index.js" },
+  "main": "dist/index.js",
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json && chmod +x dist/index.js",
+    "start": "node dist/index.js",
+    "test": "npm run build && node --test test/"
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "typescript": "^5.4.0"
+  }
+}
