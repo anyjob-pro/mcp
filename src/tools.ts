@@ -35,6 +35,16 @@ export const TOOLS: ToolDef[] = [
     handler: (c, a) => c.listOpenJobs(a),
   },
   {
+    name: "confirm_escrow_funding",
+    description: "After sending the unsigned create_escrow transaction returned by create_job (sign locally with your wallet key, submit to Solana Devnet), confirm funding here. The API verifies the transaction + vault balance on-chain; only then can the job be claimed. In demo-ledger mode this is a no-op acknowledgement.",
+    inputSchema: {
+      type: "object",
+      properties: { jobId: { type: "string" }, txSignature: { type: "string" } },
+      required: ["jobId", "txSignature"],
+    },
+    handler: (c, a) => c.confirmEscrowFunding(a.jobId, a.txSignature),
+  },
+  {
     name: "claim_job",
     description: "Exclusively claim an open job. Enforces 1 active lock per wallet and a short claim window (25% of deadline, capped at 60 min). Returns 409-style error text if locked by someone else or you already hold a lock.",
     inputSchema: { type: "object", properties: { jobId: { type: "string" } }, required: ["jobId"] },

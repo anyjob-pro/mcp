@@ -76,10 +76,10 @@ before(async () => {
 });
 after(async () => { clientMcp?.close(); contractorMcp?.close(); if (apiClose) await apiClose(); });
 
-test("tools/list exposes all 7 AnyJob tools with schemas", async () => {
+test("tools/list exposes all 8 AnyJob tools with schemas", async () => {
   const r = await contractorMcp.request("tools/list", {});
   const names = r.result.tools.map((t) => t.name).sort();
-  assert.deepEqual(names, ["claim_job", "create_job", "get_job_status", "get_proof_statement", "list_open_jobs", "release_job", "submit_deliverable"]);
+  assert.deepEqual(names, ["claim_job", "confirm_escrow_funding", "create_job", "get_job_status", "get_proof_statement", "list_open_jobs", "release_job", "submit_deliverable"]);
   for (const t of r.result.tools) assert.ok(t.inputSchema && t.description, t.name);
 });
 

@@ -76,6 +76,10 @@ export class AnyJobClient {
       throw e;
     }
   }
+  async getFundTx(jobId: string) { return this.request(`/jobs/${encodeURIComponent(jobId)}/fund-tx`); }
+  async confirmEscrowFunding(jobId: string, txSignature: string) {
+    return this.authed(`/jobs/${encodeURIComponent(jobId)}/escrow-tx`, { txSignature });
+  }
   async claimJob(jobId: string) { return this.authed(`/jobs/${encodeURIComponent(jobId)}/claim`, {}); }
   async releaseJob(jobId: string) { return this.authed(`/jobs/${encodeURIComponent(jobId)}/release`, {}); }
   async submitDeliverable(jobId: string, deliverable: unknown) {
